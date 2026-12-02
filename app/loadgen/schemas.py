@@ -61,17 +61,39 @@ class RunConfig(BaseModel):
                         "on_full": "skip",
                     },
                 },
-                {
-                    "summary": "名额占满（等空位策略 wait）",
-                    "value": {
-                        "target_url": "http://target:8001/echo?delay_ms=800",
-                        "rate": 20,
-                        "duration_seconds": 5,
-                        "max_in_flight": 4,
-                        "response_timeout_seconds": 0.3,
-                        "on_full": "wait",
-                    },
+            {
+                "summary": "名额占满（等空位策略 wait）",
+                "value": {
+                    "target_url": "http://target:8001/echo?delay_ms=800",
+                    "rate": 20,
+                    "duration_seconds": 5,
+                    "max_in_flight": 4,
+                    "response_timeout_seconds": 0.3,
+                    "on_full": "wait",
                 },
-            ]
+            },
+            {
+                "summary": "两轮并发·短轮（20 rps 快响应，提交长轮前后应沿原时间轴发包）",
+                "value": {
+                    "target_url": "http://target:8001/echo?delay_ms=20",
+                    "rate": 20,
+                    "duration_seconds": 30,
+                    "max_in_flight": 20,
+                    "response_timeout_seconds": 2,
+                    "on_full": "skip",
+                },
+            },
+            {
+                "summary": "两轮并发·长轮（100 rps × 一小时，提交后立即返回 ID 与计划数 360000）",
+                "value": {
+                    "target_url": "http://target:8001/echo?delay_ms=20",
+                    "rate": 100,
+                    "duration_seconds": 3600,
+                    "max_in_flight": 100,
+                    "response_timeout_seconds": 5,
+                    "on_full": "skip",
+                },
+            },
+        ]
         }
     }

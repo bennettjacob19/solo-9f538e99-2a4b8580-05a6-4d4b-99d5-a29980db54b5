@@ -59,6 +59,9 @@ def main() -> None:
         report = get(f"/runs/{run_id}")
         if report["state"] == "finished":
             break
+        if report["state"] == "failed":
+            print(f"run failed: {report.get('error')}", file=sys.stderr)
+            sys.exit(2)
 
     print("\n== 汇总 ==")
     print(json.dumps(report["summary"], ensure_ascii=False, indent=2))

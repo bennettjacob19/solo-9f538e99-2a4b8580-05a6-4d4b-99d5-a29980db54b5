@@ -1,3 +1,6 @@
 fastapi>=0.110
 uvicorn[standard]>=0.29
 httpx>=0.27
+# httpcore 在 async 锁路径上软依赖 sniffio 探测事件循环；新版 anyio 不再传递安装它，
+# 缺失时每次调用都走失败导入搜索，会在大轮次启动窗口放大事件循环抖动，故显式锁定。
+sniffio>=1.3
